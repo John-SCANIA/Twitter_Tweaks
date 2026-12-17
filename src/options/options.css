@@ -8,3 +8,4 @@ h2 { font-size: 13px; color: #536471; margin: 16px 0 6px; }
   h2, .note { color: #8b98a5; }
 }
 .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.indent { padding-left: 24px; }

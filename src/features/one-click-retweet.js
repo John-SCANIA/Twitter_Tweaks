@@ -11,10 +11,12 @@
     const started = Date.now();
     const done = () => root.removeAttribute(PENDING);
     const tick = () => {
-      const confirm = document.querySelector('[data-testid="retweetConfirm"]');
+      const confirm = XDom.retweetConfirm();
       if (confirm) {
         confirm.click();
         setTimeout(done, 300);
+      } else if (document.querySelector('[role="menu"] [role="menuitem"]')) {
+        done(); // 「リポストを取り消す」のメニューなので、すぐ普段通り見せる
       } else if (Date.now() - started < TIMEOUT_MS) {
         requestAnimationFrame(tick);
       } else {
@@ -26,7 +28,7 @@
 
   function onClick(event) {
     if (event.button !== 0 || event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (!event.target.closest || !event.target.closest('[data-testid="retweet"]')) return;
+    if (!XDom.isRetweetButton(event.target)) return;
     confirmWhenReady();
   }
 

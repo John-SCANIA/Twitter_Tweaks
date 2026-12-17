@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "X Tweaks",
-  "version": "0.3.0",
-  "description": "Xを使いやすくする：fxtwitterリンクのコピー、サイドバー整理、メディア欄の統合",
+  "version": "0.4.0",
+  "description": "Xを使いやすくする：fxtwitterリンクのコピー、サイドバー整理、1回でリツイート、全メディアタブ",
   "icons": {
     "16": "src/icons/icon16.png",
     "32": "src/icons/icon32.png",
@@ -31,6 +31,7 @@
       "js": [
         "src/content/settings.js",
         "src/content/sidebar-items.js",
+        "src/content/x-dom.js",
         "src/content/core.js",
         "src/features/fx-share.js",
         "src/features/sidebar.js",

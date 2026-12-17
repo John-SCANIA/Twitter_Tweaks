@@ -1,4 +1,4 @@
-// ツイート下のShareボタンを、fxtwitter.com のURLをコピーするボタンに置き換える。
+// ツイート下の共有ボタンを、fxtwitter.com のURLをコピーするボタンに置き換える。
 // Xの要素は消さずに隠し、見た目を合わせるためにShareボタンを複製して使う。
 (() => {
   const MARK = "data-tr-fx";
@@ -8,19 +8,15 @@
   const KNOWN_TESTIDS = ["reply", "retweet", "unretweet", "like", "unlike", "bookmark", "removeBookmark"];
 
   function tweetUrl(article) {
-    // 本文の投稿時刻のリンクが、そのツイート自身のURL
-    for (const time of article.querySelectorAll("a[href*='/status/'] time")) {
-      const href = time.closest("a").getAttribute("href");
-      const m = href.match(/^\/([^/]+)\/status\/(\d+)/);
-      if (m) return `https://fxtwitter.com/${m[1]}/status/${m[2]}`;
-    }
-    // 時刻リンクがない場合（詳細表示など）は現在のURLから
-    const m = location.pathname.match(/^\/([^/]+)\/status\/(\d+)/);
-    return m ? `https://fxtwitter.com/${m[1]}/status/${m[2]}` : null;
+    const t = XDom.tweetPath(article);
+    return t ? `https://fxtwitter.com/${t.user}/status/${t.id}` : null;
   }
 
-  function findShareWrapper(group) {
-    // 操作バーの各ボタンを包む要素のうち、既知のボタンでも分析リンクでもないものがShare
+  function findShare(group) {
+    // 新しい画面：共有ボタン自体に data-engagement-action="share" が付いている
+    const share = group.querySelector('[data-engagement-action="share"]:not([' + MARK + '])');
+    if (share) return share;
+    // 古い画面：既知のボタンでも分析リンクでもない最後の要素が共有
     for (const wrapper of group.children) {
       if (wrapper.hasAttribute(MARK)) continue;
       const button = wrapper.querySelector("button");
@@ -42,8 +38,11 @@
     const clone = shareWrapper.cloneNode(true);
     clone.setAttribute(MARK, "button");
     clone.removeAttribute("style");
-    const button = clone.querySelector("button");
-    button.removeAttribute("data-testid");
+    clone.removeAttribute("data-engagement-action");
+    const button = clone.matches("button") ? clone : clone.querySelector("button");
+    for (const attr of ["data-testid", "aria-haspopup", "aria-expanded", "id", "data-base-ui-tooltip-trigger", "data-popup-open"]) {
+      button.removeAttribute(attr);
+    }
     button.setAttribute("aria-label", "fxtwitterのリンクをコピー");
     button.title = "fxtwitterのリンクをコピー";
     // 複製したSVGがアイコン1つになるよう、pathを1本にする
@@ -80,10 +79,10 @@
     id: "fxShare",
     settingKey: "fxShareButton",
     apply() {
-      for (const article of document.querySelectorAll('article[data-testid="tweet"]')) {
-        const group = article.querySelector('[role="group"]');
+      for (const article of XDom.tweets()) {
+        const group = XDom.actionBar(article);
         if (!group || group.querySelector(`[${MARK}="button"]`)) continue;
-        const share = findShareWrapper(group);
+        const share = findShare(group);
         if (!share) continue;
         share.style.display = "none";
         share.setAttribute(MARK, "hidden");

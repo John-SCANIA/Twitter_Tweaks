@@ -3,7 +3,8 @@ const DEFAULT_SETTINGS = {
   fxShareButton: true,     // Shareボタンを fxtwitter.com のURLコピーにする
   hiddenSidebarItems: [],  // 非表示にする左サイドバーの項目ID（sidebar-items.js 参照）
   oneClickRetweet: true,   // リツイートボタン1回でリツイートする
-  mediaAllTab: true        // プロフィールに画像と動画をまとめた「メディア」タブを足す
+  mediaAllTab: true,       // プロフィールに画像と動画をまとめた「メディア」タブを足す
+  mediaAllOrder: "latest"  // "latest"：投稿の新しい順（一覧表示） / "grid"：グリッド表示（並びはX任せ）
 };
 
 const Settings = {
