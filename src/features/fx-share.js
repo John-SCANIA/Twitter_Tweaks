@@ -16,7 +16,8 @@
     // 新しい画面：共有ボタン自体に data-engagement-action="share" が付いている
     const share = group.querySelector('[data-engagement-action="share"]:not([' + MARK + '])');
     if (share) return share;
-    // 古い画面：既知のボタンでも分析リンクでもない最後の要素が共有
+    // 古い画面：既知のボタンでも分析リンクでもない要素が共有（新しい画面では使わない）
+    if (group.querySelector("[data-engagement-action]")) return null;
     for (const wrapper of group.children) {
       if (wrapper.hasAttribute(MARK)) continue;
       const button = wrapper.querySelector("button");

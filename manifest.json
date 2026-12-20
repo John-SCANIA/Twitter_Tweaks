@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "X Tweaks",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Xを使いやすくする：fxtwitterリンクのコピー、サイドバー整理、1回でリツイート、全メディアタブ",
   "icons": {
     "16": "src/icons/icon16.png",

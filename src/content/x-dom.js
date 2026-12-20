@@ -13,9 +13,14 @@ const XDom = {
   },
 
   // ツイートの操作バー（返信・リポスト・いいね…の列）
+  // 動画プレーヤーなども role="group" なので、返信やいいねのボタンが入っている列だけを選ぶ。
   actionBar(article) {
+    const ACTIONS =
+      '[data-engagement-action="reply"], [data-engagement-action="like"], [data-testid="reply"], [data-testid="like"], [data-testid="unlike"]';
     for (const g of article.querySelectorAll('[role="group"]')) {
-      if (g.closest("article") === article) return g;
+      if (g.closest("article") !== article) continue;
+      if (g.querySelector('[role="group"]')) continue; // 外側の入れ物は除く
+      if (g.querySelector(ACTIONS)) return g;
     }
     return null;
   },
